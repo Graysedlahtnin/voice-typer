@@ -1,0 +1,44 @@
+{
+  "name": "voice-typer",
+  "version": "1.0.0",
+  "description": "System-wide voice-to-text using Groq Whisper API",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && electron .",
+    "dev": "tsc && electron .",
+    "pack": "npm run build && electron-builder --mac",
+    "dist": "npm run build && electron-builder --mac --publish never"
+  },
+  "author": "KB",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0",
+    "form-data": "^4.0.0",
+    "groq-sdk": "^0.8.0"
+  },
+  "build": {
+    "appId": "com.kb.voice-typer",
+    "productName": "Voice Typer",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.icns",
+      "entitlements": "entitlements.mac.plist",
+      "entitlementsInherit": "entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Voice Typer needs microphone access to transcribe your speech to text."
+      }
+    },
+    "files": [
+      "dist/**/*",
+      "src/renderer/**/*",
+      "assets/**/*"
+    ]
+  }
+}

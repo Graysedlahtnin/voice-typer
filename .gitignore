@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.dmg
+*.zip
+*.blockmap
+Voice Typer.app/
+AppIcon.iconset/
+build.sh
+rebuild.sh
